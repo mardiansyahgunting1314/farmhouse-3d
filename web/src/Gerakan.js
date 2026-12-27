@@ -13,8 +13,8 @@ export class Gerakan {
   /** @param {number} t kemajuan 0 (tertutup) sampai 1 (terbuka) */
   terapkan(t) {}
 
-  /** Dipanggil setiap bingkai gambar untuk gerakan yang terus berjalan. */
-  detak(dt, t) {}
+  /** Dipanggil setiap bingkai untuk gerakan yang terus berjalan. true bila ada yang berubah. */
+  detak(dt, t) { return false; }
 
   static halus(t) { return t * t * (3 - 2 * t); }
 }
@@ -64,9 +64,10 @@ export class GerakPutar extends Gerakan {
   #sumbu = new Vector3(...this.data.ax);
 
   detak(dt, t) {
-    if (t <= 0) return;
+    if (t <= 0) return false;
     this.#sudut += dt * 16 * t;
     this.jala.quaternion.setFromAxisAngle(this.#sumbu, this.#sudut);
+    return true;
   }
 }
 

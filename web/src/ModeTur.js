@@ -10,6 +10,7 @@ export class ModeTur {
   #sasaran = null;
   #pesanSampai = 0;
   #bingkai = 0;
+  #perluPeriksa = true;
 
   constructor(app, pemain, kendali) {
     Object.assign(this, { app, pemain, kendali, peta: new PetaMini(app.rumah.data) });
@@ -80,6 +81,7 @@ export class ModeTur {
   pindahKe(tempat) {
     this.pemain.tempatkan(TITIK_TUR[tempat], this.#tinggiAwal(tempat));
     el('rs').value = tempat;
+    this.#perluPeriksa = true;
     this.bidik(true);
   }
 
@@ -121,8 +123,10 @@ export class ModeTur {
   perbarui(dt) {
     const p = this.pemain;
     p.perbarui(dt, this.kendali.masukan);
-    this.app.adegan.ikutiMata(p.x, p.y, p.tinggiMata, p.yaw, p.pitch);
+    if (this.app.adegan.ikutiMata(p.x, p.y, p.tinggiMata, p.yaw, p.pitch) || this.app.rumah.bergerak) this.#perluPeriksa = true;
     if (this.#bingkai++ % 5) return;
+    if (!this.#perluPeriksa && this.#sasaran !== undefined) return;
+    this.#perluPeriksa = false;
     this.ruang = this.peta.namaRuang(p.x, p.y);
     el('rn').textContent = this.ruang;
     this.bidik();

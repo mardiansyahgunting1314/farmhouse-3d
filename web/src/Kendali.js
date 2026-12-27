@@ -91,7 +91,7 @@ export class Kendali extends EventTarget {
     s.jarak += Math.abs(dx) + Math.abs(dy);
     s.x = e.clientX;
     s.y = e.clientY;
-    if (this.aktif) this.#kabari('toleh', { dx: -dx, dy: -dy, peka: .0045 });
+    if (this.aktif) this.#kabari('toleh', { dx, dy, peka: .0045 }); // pandangan mengikuti arah jari
   }
 
   #lepasPenunjuk(e) {

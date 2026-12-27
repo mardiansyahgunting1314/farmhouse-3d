@@ -12,12 +12,13 @@ import { el } from './alat.js';
 /** Merangkai semua bagian dan menjalankan putaran gambar. */
 export class Aplikasi {
   #terakhir = performance.now();
+  #sudahTampil = false;
 
   constructor(data) {
     this.foto = new ModeFoto(location.hash);
     if (!this.foto.aktif) this.intro = new Intro(el('tabs'));
     try {
-      this.adegan = new Adegan({ bayangan: this.foto.aktif ? 2048 : 4096 });
+      this.adegan = new Adegan({ ringan: matchMedia('(pointer:coarse)').matches && !this.foto.aktif, foto: this.foto.aktif });
     } catch (galat) {
       el('e').style.display = 'block';
       throw galat;
@@ -59,9 +60,13 @@ export class Aplikasi {
     this.#terakhir = kini;
     this.rumah.perbarui(dt);
     if (this.tur.aktif) this.tur.perbarui(dt);
-    else this.adegan.orbit.update();
-    this.adegan.gambar();
-    this.label.perbarui(this.adegan.kamera, !this.tur.aktif);
+    else this.adegan.perbaruiOrbit();
+    // Rumah tertutup layar intro: cukup digambar sekali di awal.
+    const tertutup = this.#sudahTampil && this.intro?.terbuka;
+    if (!tertutup && this.adegan.gambar(kini, this.rumah.bergerak)) {
+      this.#sudahTampil = true;
+      this.label.perbarui(this.adegan.kamera, !this.tur.aktif);
+    }
     if (this.foto.aktif) this.adegan.bekukan();
     else requestAnimationFrame(t => this.#putaran(t));
   }

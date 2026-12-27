@@ -20,7 +20,7 @@ Kalau rumahnya tidak muncul, perbarui **Android System WebView** dan **Chrome** 
 ## Cara memakai
 - **Intro:** penjelasan aplikasi, alasan, konsep, kelebihan dan kekurangan, estimasi biaya, serta kontak. Buka lagi lewat tombol **Tentang**.
 - **Lihat luar / Lihat dalam:** geser untuk memutar, cubit untuk memperbesar.
-- **Jalan di rumah:** lingkaran kiri untuk berjalan, geser layar untuk menoleh, ketuk tulisan di tengah untuk membuka pintu, lemari, atau gorden. Di komputer: W A S D untuk jalan, mouse untuk melihat, E untuk membuka, Shift untuk lari, Spasi untuk lompat.
+- **Jalan di rumah:** lingkaran kiri untuk berjalan, geser layar ke arah yang ingin dilihat, ketuk tulisan di tengah untuk membuka pintu, lemari, atau gorden. Di komputer: W A S D untuk jalan, mouse untuk melihat, E untuk membuka, Shift untuk lari, Spasi untuk lompat.
 - **Tombol kembali:** keluar dari mode jalan; tekan dua kali untuk menutup aplikasi.
 
 ## Susunan kode
@@ -33,6 +33,9 @@ Kode memakai konsep OOP: setiap kelas mengurus satu tugas.
 | `ModelRumah.js` | Bentuk 3D rumah, lapisan, dan penghalang |
 | `Benda.js` | Kelas `Benda` (pintu, jendela, lemari) dengan turunan `Mobil` dan `Kipas` |
 | `Gerakan.js` | Kelas `Gerakan` dengan turunan untuk ayun, geser, lipat, dan putar |
+| `PenggabungJala.js` | Menggabungkan bentuk sejenis supaya ringan digambar |
+| `PetakSinar.js` | Mencari benda di depan mata dengan cepat |
+| `Mutu.js` | Menyesuaikan ketajaman gambar dengan kemampuan perangkat |
 | `Pemain.js` | Orang yang berjalan: tabrakan, tangga, dan lompatan |
 | `Kendali.js` | Papan ketik, mouse, dan layar sentuh |
 | `ModeTur.js` | Mode jalan di rumah |
