@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rumah Hijau 3D</string>
+    <string name="tekan_lagi">Tekan sekali lagi untuk keluar</string>
+    <string name="webview_lama">Kalau rumah tidak muncul, perbarui Android System WebView dan Chrome di Play Store.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="latar">#CFE0E6</color>
+    <color name="hijau">#3F5E46</color>
+    <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/latar</item>
+        <item name="android:colorPrimary">@color/hijau</item>
+    </style>
+</resources>
