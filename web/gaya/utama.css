@@ -1,0 +1,79 @@
+/* Tampilan utama: panel, tombol, dan mode jalan. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#24352a;background:#cfe0e6}
+canvas{display:block}
+.p{position:fixed;background:#fffffff0;border-radius:10px;padding:12px 14px;box-shadow:0 2px 12px #0002}
+#t{left:16px;top:16px;max-width:260px}
+#t h1{font-size:17px;margin:0 0 3px}
+#t p{margin:0;font-size:13px;line-height:1.4;color:#4c5f52}
+#c{right:16px;top:16px;width:210px;font-size:14px}
+#c b{display:block;margin:0 0 6px}
+#c label{display:flex;gap:8px;align-items:center;min-height:28px;cursor:pointer}
+#c input[type=range]{width:100%}
+#v{left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:94vw}
+button{border:1px solid #b9c9bc;background:#fff;color:#24352a;border-radius:7px;padding:8px 12px;font:14px Arial;cursor:pointer}
+button:hover{background:#e6efe4}
+button:focus-visible,input:focus-visible{outline:2px solid #3F5E46;outline-offset:2px}
+button.on{background:#3F5E46;color:#fff}
+.r{position:fixed;transform:translate(-50%,-50%);background:#24352ae0;color:#fff;font-size:12px;padding:3px 7px;border-radius:5px;pointer-events:none;white-space:nowrap}
+@media(max-width:700px){
+  #t p{display:none}
+  #c{width:160px;font-size:13px;padding:8px 10px}
+  #t{padding:8px 10px;max-width:45vw}
+  button{padding:8px 9px;font-size:13px}
+}
+.shot .p,.shot .ui{display:none!important}
+#v{flex-direction:column;align-items:center}
+#v .rw{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.tb{background:#eef3ec}
+.go{background:#C4622D;border-color:#C4622D;color:#fff;font-weight:bold}
+.go:hover{background:#a9521f}
+.w{display:none}
+.walk .w{display:block}
+.walk #c,.walk #v{display:none}
+#wb{left:50%;bottom:16px;transform:translateX(-50%);gap:8px;align-items:center;padding:8px 10px;white-space:nowrap}
+.walk #wb{display:flex}
+.lock #wb,.lock #t{opacity:.35}
+select{font:14px Arial;padding:8px;border-radius:7px;border:1px solid #b9c9bc;background:#fff;color:#24352a;max-width:46vw}
+#x{position:fixed;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #0007;pointer-events:none}
+#x.h{background:#ffb347;transform:scale(1.7)}
+#pr{position:fixed;left:50%;top:57%;transform:translateX(-50%);background:#17231bdd;color:#fff;border:0;border-radius:9px;padding:9px 14px;font:15px Arial;visibility:hidden}
+#pr.h{visibility:visible}
+#pr b{background:#fff;color:#17231b;border-radius:4px;padding:1px 7px;margin-right:7px}
+#rn{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#24352ae0;color:#fff;border-radius:20px;padding:7px 16px;font-size:15px;white-space:nowrap}
+#mm{position:fixed;right:16px;top:16px;background:#ffffffe8;border-radius:10px;padding:6px;box-shadow:0 2px 12px #0002}
+#js,#jp{position:fixed;bottom:26px;display:none!important;touch-action:none;user-select:none;-webkit-user-select:none}
+.walk.touch #js,.walk.touch #jp{display:block!important}
+#js{left:22px;width:124px;height:124px;border-radius:50%;background:#ffffff66;border:2px solid #ffffffb0}
+#js i{position:absolute;left:37px;top:37px;width:46px;height:46px;border-radius:50%;background:#3F5E46}
+#jp{right:22px;width:74px;height:74px;border-radius:50%;font-size:13px;padding:0}
+.touch #wb{bottom:auto;top:62px}
+.touch #t{display:none}
+.walk.touch #mm{top:112px}
+canvas{touch-action:none}
+@media(max-width:700px){
+  #v .rw.ch{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:90vw}
+  #v button{white-space:nowrap}
+}
+#cb{cursor:pointer}
+#cb::after{content:"\25B4";float:right}
+#c.tt #cb::after{content:"\25BE"}
+#c.tt{width:150px}
+#c.tt #cb{margin:0;padding:4px 0}
+#c.tt>:not(#cb){display:none!important}
+#c{max-height:calc(100vh - 32px);overflow:auto}
+@media(max-height:500px){
+  #v{max-width:96vw;padding:8px 10px}
+  #v .rw.ch{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:92vw}
+  #v button{white-space:nowrap;padding:7px 10px}
+}
+.shot .w{display:none!important}
+@media(max-width:700px){
+  #wb{max-width:96vw;gap:5px;padding:6px;flex-wrap:wrap;justify-content:center}
+  #mm{top:158px!important}
+  #wb select{max-width:33vw;padding:7px 4px}
+  #wb button{padding:7px}
+  #mm{width:84px}
+  .lock #wb{opacity:1}
+}
+.r.k{background:#C4622D;font-size:11px;padding:1px 5px}

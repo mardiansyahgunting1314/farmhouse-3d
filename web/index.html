@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farmhouse 6 × 10 m – Model 3D</title>
+<!-- Baris bertanda {{...}} diisi oleh bangun_web.py -->
+<link rel="icon" href="{{ikon}}">
+<style>{{gaya}}</style>
+<script type="importmap">{{modul}}</script>
+</head>
+<body>
+<div class="p ui" id="t"><h1>Farmhouse 6 × 10 m</h1><p id="hp"></p></div>
+<div class="p ui" id="c"><b id="cb" role="button" tabindex="0" aria-expanded="true">Tampilkan</b>
+  <label><input type="checkbox" data-l="atap" checked>Atap</label>
+  <label><input type="checkbox" data-l="plafon" checked>Plafon</label>
+  <label><input type="checkbox" data-l="perabot" checked>Perabot</label>
+  <label><input type="checkbox" data-l="taman" checked>Taman</label>
+  <label><input type="checkbox" data-l="angin">Jalur angin</label>
+  <label><input type="checkbox" id="gr" checked>Garasi (tahap 2)</label>
+  <label><input type="checkbox" id="nt">Mode malam</label>
+  <label><input type="checkbox" id="lb">Nama ruang</label>
+  <label><input type="checkbox" id="sk">Titik stop kontak</label>
+  <label><input type="checkbox" id="co">Mobil parkir di luar</label>
+
+  <b style="margin-top:8px"><label for="cut" style="min-height:0">Potong tinggi: <span id="cv">utuh</span></label></b><input id="cut" type="range" min="0.6" max="6" step="0.1" value="6"></div>
+<div class="p ui" id="v"><div class="rw" id="tabs"></div><div class="rw ch" id="ch"></div></div>
+<div class="w" id="x"></div><button class="w" id="pr"></button><div class="w" id="rn"></div><canvas class="w" id="mm" width="120" height="184"></canvas>
+<div class="p w" id="wb"><select id="rs" aria-label="Pilih ruangan"></select><button id="oa">Buka semua</button><button id="cr">Mobil keluar</button><button id="wn">Malam</button><button id="wx">Keluar</button></div>
+<div id="js"><i></i></div><button id="jp">Lompat</button><div id="e" style="display:none;position:fixed;inset:40% 10%;text-align:center">Browser ini tidak dapat menampilkan 3D. Coba buka dengan Google Chrome.</div>
+<script type="application/json" id="d">{{data}}</script>
+<script type="module">import 'farmhouse/main.js';</script>
+</body>
+</html>
