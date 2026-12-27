@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/latar</item>
+        <item name="android:colorPrimary">@color/hijau</item>
+        <item name="android:windowSplashScreenBackground">@color/hijau</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_rumah</item>
+    </style>
+</resources>

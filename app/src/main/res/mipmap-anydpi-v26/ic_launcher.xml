@@ -2,4 +2,5 @@
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/hijau" />
     <foreground android:drawable="@drawable/ic_rumah" />
+    <monochrome android:drawable="@drawable/ic_rumah_polos" />
 </adaptive-icon>

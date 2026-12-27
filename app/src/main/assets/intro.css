@@ -1,0 +1,19 @@
+#in{position:fixed;inset:0;z-index:50;background:#F6F5F0;color:#24352a;display:flex;flex-direction:column;font-family:Arial,Helvetica,sans-serif}
+#in[hidden]{display:none}
+#in .s{flex:1;min-height:0;display:none;flex-direction:column}#in .s.on{display:flex}
+#in .g{flex:0 0 36%;background-size:cover;background-position:center}
+#in .i{flex:1;min-height:0;overflow:auto;padding:20px 22px 12px;-webkit-overflow-scrolling:touch}
+#in h2{font-size:25px;line-height:1.2;margin:0 0 10px}#in p{font-size:16px;line-height:1.5;margin:0 0 12px}
+#in dl{margin:0}#in dt{font-weight:bold;font-size:16px;margin:0 0 2px;color:#3F5E46}#in dd{margin:0 0 13px;font-size:15px;line-height:1.45}
+#in .h{font-size:38px;font-weight:bold;color:#A44A1C;margin:0 0 4px;white-space:nowrap}
+#in table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 12px}#in td{padding:8px 0;border-bottom:1px solid #d5dacf}#in td:last-child{text-align:right;white-space:nowrap;padding-left:10px}
+#in .k{font-size:13.5px;line-height:1.45;color:#4c5f52}
+#in .c{font-size:14px;line-height:1.5;color:#4c5f52;margin-top:14px;padding-top:12px;border-top:1px solid #d5dacf}#in .c a{color:#2c5a3a;font-weight:bold;display:inline-block;padding:6px 0;overflow-wrap:anywhere}
+#in .l{display:flex;gap:12px;align-items:center;margin-bottom:12px}#in .l img{width:56px;height:56px;border-radius:13px}#in .l h2{margin:0}
+#in nav{display:flex;align-items:center;gap:10px;padding:12px 18px 16px;background:#F6F5F0}
+#in nav button{min-height:46px;font-size:16px;padding:10px 18px}#in nav .n{margin-left:auto;background:#3F5E46;border-color:#3F5E46;color:#fff;font-weight:bold}
+#in .d{display:flex;gap:7px;margin:0 auto}#in .d i{width:8px;height:8px;border-radius:50%;background:#bcc7b9}#in .d i.on{background:#3F5E46}
+@media(max-height:500px){#in .s.on{flex-direction:row}#in .g{flex:0 0 40%}#in .i{padding:16px 22px 8px}#in nav{padding:6px 18px 10px}}
+@media(min-width:900px) and (min-height:501px){#in .i{padding:32px 15vw}}
+#in h3{font-size:17px;margin:4px 0 6px}#in h3.pl{color:#2c5a3a}#in h3.mn{color:#A44A1C}
+#in ul{list-style:none;margin:0 0 14px;padding:0}#in li{position:relative;padding-left:24px;margin-bottom:7px;font-size:15px;line-height:1.45}#in li::before{position:absolute;left:0;font-weight:bold;font-size:17px;line-height:1.3}#in ul.pl li::before{content:"+";color:#2c5a3a}#in ul.mn li::before{content:"\2212";color:#A44A1C}

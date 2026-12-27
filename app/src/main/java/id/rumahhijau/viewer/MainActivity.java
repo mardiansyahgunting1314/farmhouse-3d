@@ -1,13 +1,20 @@
 package id.rumahhijau.viewer;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.DisplayCutout;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 import android.window.OnBackInvokedDispatcher;
 
@@ -25,8 +32,21 @@ public class MainActivity extends Activity {
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setTextZoom(100);
+        s.setUserAgentString(s.getUserAgentString() + " RumahHijau/" + versi());
         web.setBackgroundColor(0xFFCFE0E6);
         web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest minta) {
+                Uri alamat = minta.getUrl();
+                if (!"https".equals(alamat.getScheme())) return !"file".equals(alamat.getScheme());
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, alamat));
+                } catch (ActivityNotFoundException e) {
+                    Toast.makeText(MainActivity.this, R.string.tanpa_peramban, Toast.LENGTH_LONG).show();
+                }
+                return true;
+            }
+
             @Override
             public void onPageFinished(WebView v, String url) {
                 v.postDelayed(() -> v.evaluateJavascript("typeof window.tur", r -> {
@@ -34,16 +54,33 @@ public class MainActivity extends Activity {
                 }), 8000);
             }
         });
-        setContentView(web);
+        FrameLayout bingkai = new FrameLayout(this);
+        bingkai.addView(web);
+        // Beri jarak supaya isi tidak tertutup lubang kamera.
+        if (Build.VERSION.SDK_INT >= 28) bingkai.setOnApplyWindowInsetsListener((v, inset) -> {
+            DisplayCutout c = inset.getDisplayCutout();
+            if (c == null) v.setPadding(0, 0, 0, 0);
+            else v.setPadding(c.getSafeInsetLeft(), c.getSafeInsetTop(), c.getSafeInsetRight(), c.getSafeInsetBottom());
+            return inset;
+        });
+        setContentView(bingkai);
         web.loadUrl(HALAMAN);
         if (Build.VERSION.SDK_INT >= 33) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::kembali);
         }
     }
 
-    /** Tombol kembali: keluar dari mode jalan dulu, lalu dua kali tekan untuk menutup aplikasi. */
+    private String versi() {
+        try {
+            return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (PackageManager.NameNotFoundException e) {
+            return "";
+        }
+    }
+
+    /** Tombol kembali: mundur di intro atau keluar dari mode jalan dulu, lalu dua kali tekan untuk menutup aplikasi. */
     private void kembali() {
-        web.evaluateJavascript("(function(){if(document.body.classList.contains('walk')){document.getElementById('wx').click();return true}return false})()", r -> {
+        web.evaluateJavascript("window.kembaliApp ? window.kembaliApp() : false", r -> {
             if ("true".equals(r)) return;
             long kini = System.currentTimeMillis();
             if (kini - kembaliTerakhir < 2000) { finish(); return; }
