@@ -32,15 +32,22 @@ public class MainActivity extends Activity {
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setTextZoom(100);
-        s.setUserAgentString(s.getUserAgentString() + " RumahHijau/" + versi());
+        s.setUserAgentString(s.getUserAgentString() + " Farmhouse/" + versi());
         web.setBackgroundColor(0xFFCFE0E6);
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest minta) {
                 Uri alamat = minta.getUrl();
-                if (!"https".equals(alamat.getScheme())) return !"file".equals(alamat.getScheme());
+                String jenis = String.valueOf(alamat.getScheme());
+                String aksi;
+                switch (jenis) {
+                    case "https": aksi = Intent.ACTION_VIEW; break;
+                    case "mailto": aksi = Intent.ACTION_SENDTO; break;
+                    case "tel": aksi = Intent.ACTION_DIAL; break;
+                    default: return !"file".equals(jenis);
+                }
                 try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, alamat));
+                    startActivity(new Intent(aksi, alamat));
                 } catch (ActivityNotFoundException e) {
                     Toast.makeText(MainActivity.this, R.string.tanpa_peramban, Toast.LENGTH_LONG).show();
                 }

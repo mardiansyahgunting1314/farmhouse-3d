@@ -1,5 +1,5 @@
 #!/bin/sh
-# Pakai: ./perbarui_desain.sh /lokasi/Rumah_Hijau_3D_Viewer.html
+# Pakai: ./perbarui_desain.sh /lokasi/Farmhouse_3D_Viewer.html
 # Menyalin desain 3D terbaru ke aplikasi dan memasang layar intro.
 set -e
 cd "$(dirname "$0")"

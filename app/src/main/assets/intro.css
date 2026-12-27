@@ -17,3 +17,9 @@
 @media(min-width:900px) and (min-height:501px){#in .i{padding:32px 15vw}}
 #in h3{font-size:17px;margin:4px 0 6px}#in h3.pl{color:#2c5a3a}#in h3.mn{color:#A44A1C}
 #in ul{list-style:none;margin:0 0 14px;padding:0}#in li{position:relative;padding-left:24px;margin-bottom:7px;font-size:15px;line-height:1.45}#in li::before{position:absolute;left:0;font-weight:bold;font-size:17px;line-height:1.3}#in ul.pl li::before{content:"+";color:#2c5a3a}#in ul.mn li::before{content:"\2212";color:#A44A1C}
+#in .l span{font-size:14px;color:#4c5f52}
+#in .kt a{display:block;min-height:48px;padding:11px 14px;margin:0 0 10px;border:1px solid #b9c9bc;border-radius:9px;background:#fff;color:#24352a;text-decoration:none;font-size:16px;overflow-wrap:anywhere}#in .kt b{display:block;font-size:13px;color:#3F5E46;margin-bottom:2px}
+/* Tablet Android */
+@media(min-width:700px) and (min-height:501px){#in .i{padding:30px 9vw 14px}#in h2{font-size:32px}#in p{font-size:19px}#in dt{font-size:19px}#in dd,#in li,#in table{font-size:18px}#in h3{font-size:20px}#in .h{font-size:50px}#in .k,#in .c,#in .l span{font-size:16px}#in .kt{max-width:520px}#in .kt a{font-size:19px}#in .kt b{font-size:15px}#in .l img{width:76px;height:76px;border-radius:17px}#in nav{padding:16px 28px 22px}#in nav button{min-height:54px;font-size:18px;padding:12px 26px}#in li{padding-left:28px}
+.touch button,.touch select{font-size:16px;padding:12px 15px}.touch #c{width:250px;font-size:16px}.touch #c label{min-height:42px}.touch #c input[type=checkbox]{width:20px;height:20px}.touch #js{width:156px;height:156px}.touch #js i{left:53px;top:53px}.touch #jp{width:92px;height:92px;font-size:16px;padding:0}}
+@media(min-width:900px) and (min-height:501px) and (orientation:landscape){#in .s.on{flex-direction:row}#in .g{flex:0 0 46%}#in .i{padding:44px 48px 14px}}

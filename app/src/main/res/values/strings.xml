@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rumah Hijau 3D</string>
+    <string name="app_name">Farmhouse</string>
     <string name="tekan_lagi">Tekan sekali lagi untuk keluar</string>
     <string name="webview_lama">Kalau rumah tidak muncul, perbarui Android System WebView dan Chrome di Play Store.</string>
-    <string name="tanpa_peramban">Tidak ada peramban untuk membuka tautan ini.</string>
+    <string name="tanpa_peramban">Tidak ada aplikasi untuk membuka tautan ini.</string>
 </resources>
